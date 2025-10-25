@@ -1,0 +1,11 @@
+<article>
+    <h2>{{task.title}}</h2>
+    <time>{{task.dueDate}}</time>
+    <p>{{task.summary}}</p>
+    <p><b>Priority : </b>{{task.priority}}</p>
+    <p><b>Status :</b> {{task.status}}</p>
+    <p class="action">
+        <button (click)="onCompleteTask()">Complete</button>
+        <!-- <button (click)="onEditTask()">EDIT</button> -->
+    </p>
+</article>

@@ -1,0 +1,28 @@
+<!-- Show task input form if adding -->
+@if (isAddingTask) {
+  <app-new-task (cancel)="onCloseAddTask()" (add)="addTask($event)" />
+}
+
+<!-- Header -->
+<div class="task-header">
+  <h2>Welcome!</h2>
+  <p>Add Your Task</p>
+  <button (click)="onStartAddTask()">Add</button>
+</div>
+
+<!-- Task list -->
+<main>
+  <div>
+    <ul>
+      @if (tasks.length === 0) {
+        <p id="fallback">There is no any Work!</p>
+      } @else {
+        @for (task of tasks; track task.id) {
+          <li>
+            <app-task [task]="task" (delete)="removeTask(task.id)"></app-task>
+          </li>
+        }
+      }
+    </ul>
+  </div>
+</main>

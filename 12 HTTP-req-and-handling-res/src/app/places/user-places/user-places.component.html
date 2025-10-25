@@ -1,0 +1,37 @@
+<app-places-container title="Your Favorite Places">
+  @if (isFetching() && !error()) {
+  <div class="loading-container">
+    <span class="spinner"></span>
+    <p class="fallback-text">
+      Fetching Favorite places...
+    </p>
+  </div>
+  }
+
+  @if(error()){
+  <p class="fallback-text">
+    {{error()}}
+  </p>
+  }
+
+  @if (places()) {
+  <app-places [places]="places()!" (selectPlace)="onRemovePlace($event)" />
+  } @else if (places().length === 0) {
+  <p class="fallback-text">Unfortunately, no places could be found.</p>
+  }
+
+<!-- ----------------------------------------------------------------------------------------------------------- -->
+
+  <!-- @if (isFetching() && !error()) {
+  <div class="loading-container">
+    <span class="spinner"></span>
+    <p class="fallback-text">Fetching favorite places...</p>
+  </div>
+  } @else if (error()) {
+  <p class="fallback-text">{{ error() }}</p>
+  } @else if (places().length > 0) {
+  <app-places [places]="places()!" />
+  } @else {
+  <p class="fallback-text">Unfortunately, no places could be found.</p>
+  } -->
+</app-places-container>
